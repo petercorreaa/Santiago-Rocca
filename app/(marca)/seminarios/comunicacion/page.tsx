@@ -2,7 +2,8 @@ import { PlayCircle, Library, Wrench, Users, Infinity as InfinityIcon, Check, Pl
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { Reveal } from "@/components/shared/Reveal";
 import { TikTokProfileEmbed } from "@/components/shared/TikTokProfileEmbed";
-import { comunicacionSeminar as seminar, whatsappContact, podcast } from "@/lib/content";
+import { BlackFridayBanner, OfferLink, PlanPrice } from "@/components/shared/BlackFriday";
+import { comunicacionSeminar as seminar, whatsappContact, podcast, blackFriday } from "@/lib/content";
 
 export const metadata = {
   title: "Comunicación — Seminarios — Santiago Rocca",
@@ -50,6 +51,9 @@ export default function SeminarioComunicacionPage() {
           </Reveal>
         </div>
       </section>
+
+      {/* ─── BLACK FRIDAY (temporal: se oculta sola después del lunes) ─── */}
+      <BlackFridayBanner product={blackFriday.seminar} />
 
       {/* ─── LA OFERTA (cuadro grande amarillo) ─── */}
       <section className="w-full bg-accent text-ink">
@@ -431,9 +435,7 @@ export default function SeminarioComunicacionPage() {
                 <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-ink">
                   {plan.name}
                 </h3>
-                <p className="mt-3 font-display text-4xl font-extrabold text-ink">
-                  {plan.price}
-                </p>
+                <PlanPrice price={plan.price} salePrice={plan.salePrice} />
 
                 <ul className="mt-8 flex flex-col gap-4">
                   {plan.items.map((item) => (
@@ -445,14 +447,13 @@ export default function SeminarioComunicacionPage() {
                 </ul>
 
                 <div className="mt-auto pt-8">
-                  <a
+                  <OfferLink
                     href={plan.payLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    saleHref={plan.payLinkSale}
                     className={`${plan.highlight ? "btn-primary" : "btn-secondary-light"} w-full`}
                   >
                     {seminar.pricing.payLabel}
-                  </a>
+                  </OfferLink>
                 </div>
               </div>
             </Reveal>

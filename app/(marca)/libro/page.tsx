@@ -1,7 +1,8 @@
-import { BookOpen, ClipboardList, PenLine, PlayCircle, Check, Quote } from "lucide-react";
+import { BookOpen, ClipboardList, PenLine, Check, Quote } from "lucide-react";
 import { SectionWrapper } from "@/components/shared/SectionWrapper";
 import { Reveal } from "@/components/shared/Reveal";
-import { book, community } from "@/lib/content";
+import { BlackFridayBanner, OfferLink } from "@/components/shared/BlackFriday";
+import { book, community, blackFriday } from "@/lib/content";
 
 export const metadata = {
   title: `${book.title} — Santiago Rocca`,
@@ -12,7 +13,6 @@ const features = [
   { icon: BookOpen,      label: "Libro digital" },
   { icon: ClipboardList, label: "Guía práctica" },
   { icon: PenLine,       label: "Ejercicios" },
-  { icon: PlayCircle,    label: "Clases grabadas por capítulo" },
 ];
 
 export default function LibroPage() {
@@ -60,19 +60,17 @@ export default function LibroPage() {
               <p className="mt-6 text-base leading-relaxed text-white/60 md:text-lg">
                 {book.subtitle}
               </p>
-              <a
-                href={book.buyLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary mt-10 inline-flex"
-              >
+              <OfferLink href={book.buyLink} saleHref={book.buyLinkSale} className="btn-primary mt-10 inline-flex">
                 Comprar el libro
-              </a>
+              </OfferLink>
             </Reveal>
 
           </div>
         </div>
       </section>
+
+      {/* ─── BLACK FRIDAY (temporal: se oculta sola después del lunes) ─── */}
+      <BlackFridayBanner product={blackFriday.book} />
 
       {/* ─── 2 · QUÉ INCLUYE ─── */}
       <SectionWrapper variant="light">
@@ -94,7 +92,7 @@ export default function LibroPage() {
           </div>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-0 border border-ink/8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-0 border border-ink/8 sm:grid-cols-3">
           {features.map(({ icon: Icon, label }, i) => (
             <Reveal key={label} delay={i * 0.07}>
               <div className="group flex flex-col gap-5 border border-ink/8 bg-paper p-8 transition-all duration-300 hover:border-accent hover:bg-ink hover:text-white">
@@ -187,8 +185,8 @@ export default function LibroPage() {
           <div className="mt-10 border-l-4 border-accent pl-7">
             <p className="text-base font-semibold leading-relaxed text-white/80 md:text-lg">
               El libro no busca completar una biblioteca. Busca cambiar
-              comportamientos. Por eso cada capítulo viene con ejercicios,
-              una guía práctica y clases grabadas que profundizan lo escrito.
+              comportamientos. Por eso cada capítulo viene con ejercicios
+              y una guía práctica que profundizan lo escrito.
             </p>
           </div>
         </Reveal>
@@ -209,14 +207,9 @@ export default function LibroPage() {
             <p className="mt-5 text-base leading-relaxed text-ink/60">
               {book.title} ya está disponible.
             </p>
-            <a
-              href={book.buyLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary mt-10 inline-flex"
-            >
+            <OfferLink href={book.buyLink} saleHref={book.buyLinkSale} className="btn-primary mt-10 inline-flex">
               Comprar el libro
-            </a>
+            </OfferLink>
           </Reveal>
         </div>
       </SectionWrapper>

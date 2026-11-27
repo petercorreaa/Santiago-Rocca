@@ -333,6 +333,21 @@ export const podcast = {
 };
 
 // ---------------------------------------------------------------------------
+// Black Friday (oferta temporal: se muestra sola hasta `endsAt` y después desaparece)
+// ---------------------------------------------------------------------------
+
+export const blackFriday = {
+  percent: 40,
+  // Lunes 30/11/2026 a las 23:59 hora de Argentina (UTC-3).
+  endsAt: "2026-12-01T02:59:59Z",
+  badge: "Black Friday",
+  title: "40% de descuento",
+  endLabel: "Solo hasta el lunes 30 de noviembre",
+  book: "En el libro ¿Qué hacen distinto?",
+  seminar: "En el Seminario de Comunicación, en sus dos planes",
+};
+
+// ---------------------------------------------------------------------------
 // Libro (en desarrollo)
 // ---------------------------------------------------------------------------
 
@@ -343,11 +358,12 @@ export const book = {
     "Qué separa a las personas que logran lo que se proponen de las que no. Basado en las mejores ideas de mis autores favoritos, Napoleon Hill, Jim Rohn, Brian Tracy, Tony Robbins, Bob Proctor y Kevin Trudeau.",
   synopsis:
     "13 capítulos que reúnen los principios que se repiten entre quienes construyen la vida que quieren: éxito, metas, creencias, deseo, pensamientos, salud y energía, manejo del tiempo y resolución de problemas. Con ejercicios prácticos para pasar del conocimiento a la acción.",
-  bonus:
-    "Incluye un bonus: un ejercicio de autorreflexión de 30 preguntas, más 13 clases grabadas en audio, una por cada capítulo.",
+  bonus: "Incluye un bonus: un ejercicio de autorreflexión de 30 preguntas.",
   cover: "/Libro/portada.png",
   buyLink: "https://go.hotmart.com/J107008561I",
-  includes: ["Libro digital", "Guía práctica", "Ejercicios", "Clases grabadas por capítulo"],
+  // Link de pago con el 40% de Black Friday (se usa solo mientras dura la oferta).
+  buyLinkSale: "https://pay.hotmart.com/J107008561I?off=pdsgiuqd",
+  includes: ["Libro digital", "Guía práctica", "Ejercicios"],
   audience: {
     eyebrow: "Para quién es",
     title: "¿De qué le va a servir a la audiencia?",
@@ -996,13 +1012,16 @@ export const comunicacionSeminar = {
       {
         name: "Seminario grabado",
         price: "$80.000",
+        salePrice: "$48.000",
         items: ["Clases grabadas", "Material de archivo", "Ejercicios"],
         highlight: false,
         payLink: "https://pay.hotmart.com/L107326163T?off=yxlzcbwe",
+        payLinkSale: "https://pay.hotmart.com/L107326163T?off=aziyla35",
       },
       {
         name: "Seminario + en vivo",
         price: "$250.000",
+        salePrice: "$150.000",
         items: [
           "Todo lo del plan grabado",
           "Clases en vivo, una por semana",
@@ -1012,6 +1031,7 @@ export const comunicacionSeminar = {
         ],
         highlight: true,
         payLink: "https://pay.hotmart.com/L107326163T?off=85kyksiq",
+        payLinkSale: "https://pay.hotmart.com/L107326163T?off=h4mr1g2b",
       },
     ],
     payLabel: "Apretá acá para pagar",
