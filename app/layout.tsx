@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Space_Grotesk, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/shared/Navbar";
@@ -39,6 +40,7 @@ export default function RootLayout({
         <main>{children}</main>
         <Footer />
         <WhatsAppButton />
+        <Script src="https://santirocca.vercel.app/t.js" strategy="afterInteractive" />
       </body>
     </html>
   );
