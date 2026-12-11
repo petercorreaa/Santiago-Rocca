@@ -8,11 +8,11 @@ import { blackFriday } from "@/lib/content";
  * visitante, así que pasada la fecha `blackFriday.endsAt` el cartel y los precios con
  * descuento desaparecen solos, sin tener que volver a publicar la web.
  */
-export function useBlackFridayActive() {
+export function useBlackFridayActive(endsAt: string = blackFriday.endsAt) {
   const [active, setActive] = useState(false);
   useEffect(() => {
-    setActive(Date.now() < new Date(blackFriday.endsAt).getTime());
-  }, []);
+    setActive(Date.now() < new Date(endsAt).getTime());
+  }, [endsAt]);
   return active;
 }
 
@@ -20,17 +20,19 @@ export function useBlackFridayActive() {
 export function OfferLink({
   href,
   saleHref,
+  endsAt,
   className,
   children,
 }: {
   href: string;
-  saleHref: string;
+  saleHref?: string;
+  endsAt?: string;
   className?: string;
   children: React.ReactNode;
 }) {
-  const active = useBlackFridayActive();
+  const active = useBlackFridayActive(endsAt);
   return (
-    <a href={active ? saleHref : href} target="_blank" rel="noopener noreferrer" className={className}>
+    <a href={active && saleHref ? saleHref : href} target="_blank" rel="noopener noreferrer" className={className}>
       {children}
     </a>
   );
@@ -58,10 +60,20 @@ export function BlackFridayBanner({ product }: { product: string }) {
 }
 
 /** Precio de un plan: durante Black Friday muestra el precio anterior tachado y el nuevo. */
-export function PlanPrice({ price, salePrice }: { price: string; salePrice: string }) {
-  const active = useBlackFridayActive();
+export function PlanPrice({
+  price,
+  salePrice,
+  endsAt,
+  badge,
+}: {
+  price: string;
+  salePrice?: string;
+  endsAt?: string;
+  badge?: string;
+}) {
+  const active = useBlackFridayActive(endsAt);
 
-  if (!active) {
+  if (!active || !salePrice) {
     return <p className="mt-3 font-display text-4xl font-extrabold text-ink">{price}</p>;
   }
 
@@ -70,7 +82,7 @@ export function PlanPrice({ price, salePrice }: { price: string; salePrice: stri
       <p className="text-lg font-semibold text-ink/50 line-through">{price}</p>
       <p className="font-display text-4xl font-extrabold text-brand">{salePrice}</p>
       <span className="mt-2 inline-flex items-center rounded-sm bg-accent px-3 py-1 text-xs font-bold uppercase tracking-label text-ink">
-        {blackFriday.badge} · {blackFriday.percent}% OFF
+        {badge ?? `${blackFriday.badge} · ${blackFriday.percent}% OFF`}
       </span>
     </div>
   );

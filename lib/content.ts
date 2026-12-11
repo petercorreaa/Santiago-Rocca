@@ -347,6 +347,13 @@ export const blackFriday = {
   seminar: "En el Seminario de Comunicación, en sus dos planes",
 };
 
+// Precio especial del plan completo del seminario: se muestra solo hasta `endsAt`.
+export const premiumPromo = {
+  // Lunes 14/12/2026 a las 23:59 hora de Argentina (UTC-3).
+  endsAt: "2026-12-15T02:59:59Z",
+  badge: "Precio especial hasta el lunes 14 de diciembre",
+};
+
 // ---------------------------------------------------------------------------
 // Libro (en desarrollo)
 // ---------------------------------------------------------------------------
@@ -1012,11 +1019,9 @@ export const comunicacionSeminar = {
       {
         name: "Seminario grabado",
         price: "$80.000",
-        salePrice: "$48.000",
         items: ["Clases grabadas", "Material de archivo", "Ejercicios"],
         highlight: false,
         payLink: "https://pay.hotmart.com/L107326163T?off=yxlzcbwe",
-        payLinkSale: "https://pay.hotmart.com/L107326163T?off=aziyla35",
       },
       {
         name: "Seminario + en vivo",
@@ -1032,6 +1037,8 @@ export const comunicacionSeminar = {
         highlight: true,
         payLink: "https://pay.hotmart.com/L107326163T?off=85kyksiq",
         payLinkSale: "https://pay.hotmart.com/L107326163T?off=h4mr1g2b",
+        saleEndsAt: premiumPromo.endsAt,
+        saleBadge: premiumPromo.badge,
       },
     ],
     payLabel: "Apretá acá para pagar",

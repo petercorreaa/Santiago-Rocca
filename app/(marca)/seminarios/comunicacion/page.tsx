@@ -435,7 +435,12 @@ export default function SeminarioComunicacionPage() {
                 <h3 className="font-display text-2xl font-bold uppercase tracking-tight text-ink">
                   {plan.name}
                 </h3>
-                <PlanPrice price={plan.price} salePrice={plan.salePrice} />
+                <PlanPrice
+                  price={plan.price}
+                  salePrice={plan.salePrice}
+                  endsAt={plan.saleEndsAt}
+                  badge={plan.saleBadge}
+                />
 
                 <ul className="mt-8 flex flex-col gap-4">
                   {plan.items.map((item) => (
@@ -450,6 +455,7 @@ export default function SeminarioComunicacionPage() {
                   <OfferLink
                     href={plan.payLink}
                     saleHref={plan.payLinkSale}
+                    endsAt={plan.saleEndsAt}
                     className={`${plan.highlight ? "btn-primary" : "btn-secondary-light"} w-full`}
                   >
                     {seminar.pricing.payLabel}
