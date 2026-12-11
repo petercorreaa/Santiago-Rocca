@@ -292,109 +292,6 @@ export default function SeminarioComunicacionPage() {
         </div>
       </SectionWrapper>
 
-      {/* ─── LO QUE ENSEÑO, LO APLICO ─── */}
-      <SectionWrapper variant="light">
-        <Reveal className="mb-12 max-w-2xl">
-          <p className="label flex items-center gap-3 text-brand">
-            <span className="inline-block h-px w-8 bg-accent" />
-            {seminar.proof.eyebrow}
-          </p>
-          <h2 className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold uppercase leading-tight tracking-tight text-ink">
-            {seminar.proof.title}
-          </h2>
-          <div className="mt-3 h-1 w-10 bg-brand" />
-          <p className="mt-5 text-base font-semibold leading-relaxed text-ink/70 md:text-lg">
-            {seminar.proof.text}
-          </p>
-        </Reveal>
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-          {seminar.proof.links.map((link, i) => (
-            <Reveal key={link.name} delay={i * 0.08}>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex h-full flex-col justify-between gap-8 rounded-sm border border-ink/10 bg-paper p-6 transition-all duration-300 hover:border-accent hover:bg-ink hover:text-white"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <p className="label text-brand transition-colors group-hover:text-accent">{link.name}</p>
-                  <ArrowUpRight size={20} strokeWidth={1.75} className="shrink-0 text-ink/30 transition-colors group-hover:text-accent" />
-                </div>
-                {link.count ? (
-                  <div>
-                    <p className="font-display text-4xl font-extrabold uppercase leading-none tracking-tight">
-                      {link.count}
-                    </p>
-                    <p className="mt-2 text-sm text-ink/50 transition-colors group-hover:text-white/60">
-                      {link.unit}
-                    </p>
-                  </div>
-                ) : (
-                  <p className="font-display text-2xl font-bold uppercase tracking-tight">Ver perfil</p>
-                )}
-              </a>
-            </Reveal>
-          ))}
-        </div>
-
-        <p className="mt-4 text-xs text-ink/40">{seminar.proof.updated}</p>
-
-        <div className="mt-12">
-          <TikTokProfileEmbed username={seminar.proof.tiktokUser} label="Mis últimos videos en TikTok" />
-        </div>
-
-        <p className="label mb-5 mt-12 text-brand">Del podcast, con mis invitados</p>
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {podcast.featuredVideos.map((video, i) => (
-            <Reveal key={video.url} delay={i * 0.08}>
-              <a
-                href={video.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative block aspect-video overflow-hidden rounded-sm border border-ink/10 transition-colors duration-300 hover:border-[#FF0000]"
-              >
-                <div
-                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                  style={{ backgroundImage: `url('${video.image}')` }}
-                />
-                <span className="absolute left-1/2 top-1/2 flex h-12 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-[#FF0000] text-white opacity-90 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
-                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                </span>
-              </a>
-            </Reveal>
-          ))}
-        </div>
-      </SectionWrapper>
-
-      {/* ─── POR QUÉ VENDO ESTE SEMINARIO ─── */}
-      <SectionWrapper variant="dark">
-        <Reveal className="mx-auto max-w-3xl">
-          <p className="label flex items-center gap-3 text-accent">
-            <span className="inline-block h-px w-8 bg-accent" />
-            {seminar.whySell.eyebrow}
-          </p>
-          <h2 className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold uppercase leading-tight tracking-tight">
-            {seminar.whySell.title}
-          </h2>
-          <div className="mt-3 h-1 w-10 bg-brand" />
-          <div className="mt-8 flex flex-col gap-5">
-            {seminar.whySell.paragraphs.map((p) => (
-              <p key={p} className="text-base leading-relaxed text-white/70 md:text-lg">
-                {p}
-              </p>
-            ))}
-          </div>
-          <div className="mt-8 border-l-4 border-accent pl-7">
-            <p className="text-base font-semibold leading-relaxed text-white/90 md:text-lg">
-              {seminar.whySell.closing}
-            </p>
-          </div>
-        </Reveal>
-      </SectionWrapper>
-
       {/* ─── 4 · INVERSIÓN ─── */}
       <SectionWrapper variant="light">
         <Reveal className="mb-12 max-w-2xl">
@@ -519,40 +416,30 @@ export default function SeminarioComunicacionPage() {
         </Reveal>
       </SectionWrapper>
 
-      {/* ─── 5 · CIERRE ─── */}
-      <SectionWrapper variant="dark">
-        <Reveal className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto mb-8 h-1 w-12 bg-accent" />
-          <p className="text-lg leading-relaxed text-white/70 md:text-xl">
-            {seminar.closing}
-          </p>
-        </Reveal>
-      </SectionWrapper>
-
       {/* ─── CASOS DE ÉXITO (fila que va pasando) ─── */}
-      <SectionWrapper variant="light" contained={false}>
+      <SectionWrapper variant="dark" contained={false}>
         <div className="mx-auto mb-12 w-full max-w-content px-6 md:px-8">
           <Reveal className="max-w-2xl">
-            <p className="label flex items-center gap-3 text-brand">
+            <p className="label flex items-center gap-3 text-accent">
               <span className="inline-block h-px w-8 bg-accent" />
               {seminar.cases.eyebrow}
             </p>
-            <h2 className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold uppercase leading-tight tracking-tight text-ink">
+            <h2 className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold uppercase leading-tight tracking-tight">
               {seminar.cases.title}
             </h2>
             <div className="mt-3 h-1 w-10 bg-brand" />
-            <p className="mt-5 text-base leading-relaxed text-ink/60 md:text-lg">{seminar.cases.text}</p>
+            <p className="mt-5 text-base leading-relaxed text-white/60 md:text-lg">{seminar.cases.text}</p>
           </Reveal>
         </div>
 
         <div className="group relative overflow-hidden motion-reduce:overflow-x-auto">
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-paper to-transparent md:w-24"
+            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-ink to-transparent md:w-24"
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-paper to-transparent md:w-24"
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-ink to-transparent md:w-24"
           />
           <div
             className="flex w-max animate-marquee gap-5 pr-5 hover:[animation-play-state:paused] motion-reduce:animate-none"
@@ -563,29 +450,29 @@ export default function SeminarioComunicacionPage() {
                 <article
                   key={`${copy}-${c.name}`}
                   aria-hidden={copy === 1}
-                  className="flex w-[300px] shrink-0 flex-col gap-5 rounded-sm border border-ink/10 bg-paper p-7 md:w-[380px] md:p-8"
+                  className="flex w-[300px] shrink-0 flex-col gap-5 rounded-sm border border-ink-border bg-ink-surface p-7 md:w-[380px] md:p-8"
                 >
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-label">
                     <span className="text-brand">{c.stage}</span>
                     <span className="h-1 w-1 rounded-full bg-accent" />
-                    <span className="text-ink/50">{c.feeling}</span>
+                    <span className="text-white/50">{c.feeling}</span>
                   </div>
 
                   <div>
-                    <h3 className="font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-ink">
+                    <h3 className="font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-white">
                       {c.headline}
                     </h3>
-                    <p className="mt-2 text-sm font-semibold text-ink/50">{c.name}</p>
+                    <p className="mt-2 text-sm font-semibold text-white/50">{c.name}</p>
                   </div>
 
-                  <div className="flex flex-col gap-3 text-sm leading-relaxed text-ink/70">
+                  <div className="flex flex-col gap-3 text-sm leading-relaxed text-white/70">
                     <p>
-                      <span className="font-semibold text-ink">Qué cambió: </span>
+                      <span className="font-semibold text-white">Qué cambió: </span>
                       {c.changed}
                     </p>
                     {c.proof && (
                       <p>
-                        <span className="font-semibold text-ink">Prueba real: </span>
+                        <span className="font-semibold text-white">Prueba real: </span>
                         {c.proof}
                       </p>
                     )}
@@ -593,7 +480,7 @@ export default function SeminarioComunicacionPage() {
 
                   <div className="mt-auto flex gap-3 border-l-4 border-accent pl-5">
                     <Quote size={18} strokeWidth={1.75} className="mt-0.5 shrink-0 text-accent" />
-                    <p className="text-sm font-semibold leading-relaxed text-ink">
+                    <p className="text-sm font-semibold leading-relaxed text-white/90">
                       &ldquo;{c.quote}&rdquo;
                     </p>
                   </div>
@@ -602,6 +489,119 @@ export default function SeminarioComunicacionPage() {
             )}
           </div>
         </div>
+      </SectionWrapper>
+
+      {/* ─── LO QUE ENSEÑO, LO APLICO ─── */}
+      <SectionWrapper variant="light">
+        <Reveal className="mb-12 max-w-2xl">
+          <p className="label flex items-center gap-3 text-brand">
+            <span className="inline-block h-px w-8 bg-accent" />
+            {seminar.proof.eyebrow}
+          </p>
+          <h2 className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold uppercase leading-tight tracking-tight text-ink">
+            {seminar.proof.title}
+          </h2>
+          <div className="mt-3 h-1 w-10 bg-brand" />
+          <p className="mt-5 text-base font-semibold leading-relaxed text-ink/70 md:text-lg">
+            {seminar.proof.text}
+          </p>
+        </Reveal>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          {seminar.proof.links.map((link, i) => (
+            <Reveal key={link.name} delay={i * 0.08}>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col justify-between gap-8 rounded-sm border border-ink/10 bg-paper p-6 transition-all duration-300 hover:border-accent hover:bg-ink hover:text-white"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <p className="label text-brand transition-colors group-hover:text-accent">{link.name}</p>
+                  <ArrowUpRight size={20} strokeWidth={1.75} className="shrink-0 text-ink/30 transition-colors group-hover:text-accent" />
+                </div>
+                {link.count ? (
+                  <div>
+                    <p className="font-display text-4xl font-extrabold uppercase leading-none tracking-tight">
+                      {link.count}
+                    </p>
+                    <p className="mt-2 text-sm text-ink/50 transition-colors group-hover:text-white/60">
+                      {link.unit}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="font-display text-2xl font-bold uppercase tracking-tight">Ver perfil</p>
+                )}
+              </a>
+            </Reveal>
+          ))}
+        </div>
+
+        <p className="mt-4 text-xs text-ink/40">{seminar.proof.updated}</p>
+
+        <div className="mt-12">
+          <TikTokProfileEmbed username={seminar.proof.tiktokUser} label="Mis últimos videos en TikTok" />
+        </div>
+
+        <p className="label mb-5 mt-12 text-brand">Del podcast, con mis invitados</p>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {podcast.featuredVideos.map((video, i) => (
+            <Reveal key={video.url} delay={i * 0.08}>
+              <a
+                href={video.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block aspect-video overflow-hidden rounded-sm border border-ink/10 transition-colors duration-300 hover:border-[#FF0000]"
+              >
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{ backgroundImage: `url('${video.image}')` }}
+                />
+                <span className="absolute left-1/2 top-1/2 flex h-12 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-xl bg-[#FF0000] text-white opacity-90 transition-all duration-300 group-hover:scale-110 group-hover:opacity-100">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+              </a>
+            </Reveal>
+          ))}
+        </div>
+      </SectionWrapper>
+
+      {/* ─── POR QUÉ VENDO ESTE SEMINARIO ─── */}
+      <SectionWrapper variant="dark">
+        <Reveal className="mx-auto max-w-3xl">
+          <p className="label flex items-center gap-3 text-accent">
+            <span className="inline-block h-px w-8 bg-accent" />
+            {seminar.whySell.eyebrow}
+          </p>
+          <h2 className="mt-5 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-extrabold uppercase leading-tight tracking-tight">
+            {seminar.whySell.title}
+          </h2>
+          <div className="mt-3 h-1 w-10 bg-brand" />
+          <div className="mt-8 flex flex-col gap-5">
+            {seminar.whySell.paragraphs.map((p) => (
+              <p key={p} className="text-base leading-relaxed text-white/70 md:text-lg">
+                {p}
+              </p>
+            ))}
+          </div>
+          <div className="mt-8 border-l-4 border-accent pl-7">
+            <p className="text-base font-semibold leading-relaxed text-white/90 md:text-lg">
+              {seminar.whySell.closing}
+            </p>
+          </div>
+        </Reveal>
+      </SectionWrapper>
+
+      {/* ─── 5 · CIERRE ─── */}
+      <SectionWrapper variant="dark" className="border-t border-white/10">
+        <Reveal className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto mb-8 h-1 w-12 bg-accent" />
+          <p className="text-lg leading-relaxed text-white/70 md:text-xl">
+            {seminar.closing}
+          </p>
+        </Reveal>
       </SectionWrapper>
 
       {/* ─── 6 · PREGUNTAS FRECUENTES ─── */}
